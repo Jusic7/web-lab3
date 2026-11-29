@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport: страница подстраивается под ширину экрана телефона -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч — Food Construct</title>
+    <!-- Шрифт Manrope из Google Fonts, как на главной -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Общие стили сайта + стили только этой страницы -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lunch.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+    <!-- Шапка: название и меню -->
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="index.html#about">О нас</a>
+            <!-- active — пометка текущей страницы -->
+            <a href="lunch.html" class="active">Собрать ланч</a>
+            <a href="#">Заказы</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Раздел «Супы» -->
+        <section class="menu-section">
+            <h2>Выберите суп</h2>
+            <!-- Сетка карточек (Grid) -->
+            <div class="dishes">
+                <!-- Карточка блюда (Flex по вертикали) -->
+                <div class="dish">
+                    <img src="images/menu/soups/gazpacho.jpg" alt="Гаспачо в глубокой тарелке">
+                    <p class="dish-price">195₽</p>
+                    <p class="dish-name">Гаспачо</p>
+                    <p class="dish-weight">350 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img src="images/menu/soups/mushroom_soup.jpg" alt="Грибной крем-суп">
+                    <p class="dish-price">185₽</p>
+                    <p class="dish-name">Грибной суп-пюре</p>
+                    <p class="dish-weight">330 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img src="images/menu/soups/norwegian_soup.jpg" alt="Норвежский суп с лососем">
+                    <p class="dish-price">270₽</p>
+                    <p class="dish-name">Норвежский суп</p>
+                    <p class="dish-weight">330 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел «Главные блюда» -->
+        <section class="menu-section">
+            <h2>Выберите главное блюдо</h2>
+            <div class="dishes">
+                <div class="dish">
+                    <img src="images/menu/main_course/friedpotatoeswithmushrooms1.jpg" alt="Жареная картошка с грибами на сковороде">
+                    <p class="dish-price">150₽</p>
+                    <p class="dish-name">Жареная картошка с грибами</p>
+                    <p class="dish-weight">250 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img src="images/menu/main_course/lasagna.jpg" alt="Порция лазаньи">
+                    <p class="dish-price">385₽</p>
+                    <p class="dish-name">Лазанья</p>
+                    <p class="dish-weight">310 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img src="images/menu/main_course/chickencutletsandmashedpotatoes.jpg" alt="Куриные котлеты с картофельным пюре">
+                    <p class="dish-price">225₽</p>
+                    <p class="dish-name">Котлеты из курицы с картофельным пюре</p>
+                    <p class="dish-weight">280 г</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел «Напитки» -->
+        <section class="menu-section">
+            <h2>Выберите напиток</h2>
+            <div class="dishes">
+                <div class="dish">
+                    <img src="images/menu/beverages/orangejuice.jpg" alt="Стакан апельсинового сока">
+                    <p class="dish-price">120₽</p>
+                    <p class="dish-name">Апельсиновый сок</p>
+                    <p class="dish-weight">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img src="images/menu/beverages/applejuice.jpg" alt="Стакан яблочного сока">
+                    <p class="dish-price">90₽</p>
+                    <p class="dish-name">Яблочный сок</p>
+                    <p class="dish-weight">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img src="images/menu/beverages/carrotjuice.jpg" alt="Стакан морковного сока">
+                    <p class="dish-price">110₽</p>
+                    <p class="dish-name">Морковный сок</p>
+                    <p class="dish-weight">300 мл</p>
+                    <button type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Блок «Сделать заказ»: заголовок + форма -->
+    <section class="order">
+        <h2 class="order-title">Сделать заказ</h2>
+        <!-- Данные уходят методом POST на httpbin.org, он покажет всё, что получил -->
+        <form class="order-form" action="https://httpbin.org/post" method="POST">
+            <!-- Левая колонка: заказ клиента -->
+            <div class="order-col">
+                <h3>Ваш заказ</h3>
+
+                <!-- for у label = id у select: так они связаны -->
+                <label for="soup">Суп</label>
+                <select id="soup" name="soup" required>
+                    <!-- Пустой value: форма не отправится, пока не выбран суп -->
+                    <option value="">-- Выберите суп --</option>
+                    <option value="gazpacho">Гаспачо</option>
+                    <option value="mushroom_soup">Грибной суп-пюре</option>
+                    <option value="norwegian_soup">Норвежский суп</option>
+                </select>
+
+                <label for="main_course">Главное блюдо</label>
+                <select id="main_course" name="main_course" required>
+                    <option value="">-- Выберите главное блюдо --</option>
+                    <option value="fried_potatoes">Жареная картошка с грибами</option>
+                    <option value="lasagna">Лазанья</option>
+                    <option value="chicken_cutlets">Котлеты из курицы с картофельным пюре</option>
+                </select>
+
+                <label for="drink">Напиток</label>
+                <select id="drink" name="drink" required>
+                    <option value="">-- Выберите напиток --</option>
+                    <option value="orange_juice">Апельсиновый сок</option>
+                    <option value="apple_juice">Яблочный сок</option>
+                    <option value="carrot_juice">Морковный сок</option>
+                </select>
+
+                <label for="comment">Комментарий к заказу</label>
+                <textarea id="comment" name="comment" rows="5"></textarea>
+            </div>
+
+            <!-- Правая колонка: данные клиента -->
+            <div class="order-col">
+                <h3>Ваши данные</h3>
+
+                <label for="full_name">Имя</label>
+                <input type="text" id="full_name" name="full_name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <!-- checked — галочка стоит по умолчанию -->
+                <div class="checkbox-row">
+                    <input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
+                    <label for="subscribe">Получать информацию о скидках и акциях</label>
+                </div>
+
+                <label for="phone">Номер телефона</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label for="delivery_address">Адрес доставки</label>
+                <input type="text" id="delivery_address" name="delivery_address" required>
+                <p class="hint">Доставка осуществляется только по Москве</p>
+
+                <!-- fieldset объединяет переключатели, legend — их подпись -->
+                <fieldset class="delivery-type">
+                    <legend>Время доставки:</legend>
+                    <!-- Одинаковое name — можно выбрать только один вариант;
+                         required у одного из них делает обязательной всю группу -->
+                    <div class="radio-row">
+                        <input type="radio" id="delivery_now" name="delivery_type" value="now" required>
+                        <label for="delivery_now">Как можно скорее</label>
+                    </div>
+                    <div class="radio-row">
+                        <input type="radio" id="delivery_by_time" name="delivery_type" value="by_time">
+                        <label for="delivery_by_time">К указанному времени</label>
+                    </div>
+                </fieldset>
+
+                <label for="delivery_time">Укажите время доставки</label>
+                <!-- step в секундах: 300 с = 5 минут -->
+                <input type="time" id="delivery_time" name="delivery_time" min="07:00" max="23:00" step="300">
+                <p class="hint">Доступное время доставки с 7:00 до 23:00</p>
+
+                <div class="form-buttons">
+                    <button type="reset">Сбросить</button>
+                    <button type="submit">Отправить</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Подвал с контактами -->
+    <footer id="contacts">
+        <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+    </footer>
+</body>
+</html>
